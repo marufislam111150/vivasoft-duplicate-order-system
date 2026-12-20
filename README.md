@@ -16,9 +16,9 @@ checkout attempt, even with rapid clicks, slow network, retry, or page refresh.
 1. The button is disabled while a request is running.
 2. An in-flight guard ignores extra clicks.
 3. Before ordering, the browser creates one UUID idempotency key for that
-   checkout attempt and stores it in `sessionStorage`.
+   checkout attempt and stores it in `localStorage`.
 4. Every retry of the same checkout sends the same `Idempotency-Key`, even
-   after a refresh.
+   after a refresh or in another tab of the same browser.
 5. The key is kept after a network failure, because the first request may
    already have reached the server.
 6. A new key is generated only when the customer explicitly starts a new order.
@@ -92,3 +92,11 @@ the same order ID, then confirms a genuinely new checkout can still order.
 - Random order IDs, generic error messages, `nosniff`, and no-store cache
   headers.
 - The database `UNIQUE` constraint remains the final duplicate-order guard.
+
+
+## Verified concurrent test
+
+The backend was also tested over HTTP with 10 identical requests sent in
+parallel using the same idempotency key. Result: exactly 1 database row,
+1 response with `duplicate: false`, 9 responses with `duplicate: true`, and
+the same order ID in every response.

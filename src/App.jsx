@@ -8,10 +8,10 @@ const PRODUCT = {
 };
 
 function getOrCreateIdempotencyKey() {
-  let key = sessionStorage.getItem(STORAGE_KEY);
+  let key = localStorage.getItem(STORAGE_KEY);
   if (!key) {
     key = crypto.randomUUID();
-    sessionStorage.setItem(STORAGE_KEY, key);
+    localStorage.setItem(STORAGE_KEY, key);
   }
   return key;
 }
@@ -50,7 +50,7 @@ export default function App() {
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) {
         throw new Error(data.error || 'Order failed. Please try again.');
       }
@@ -73,7 +73,7 @@ export default function App() {
   }
 
   function startNewOrder() {
-    sessionStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY);
     getOrCreateIdempotencyKey();
     setOrder(null);
     setStatus('idle');
@@ -114,6 +114,8 @@ export default function App() {
             <strong>Product:</strong> {order.product_id}
             <br />
             <strong>Quantity:</strong> {order.quantity}
+            <br />
+            <strong>Total:</strong> BDT {Number(order.total_price).toLocaleString()}
           </div>
         )}
       </section>

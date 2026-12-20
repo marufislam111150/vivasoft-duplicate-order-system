@@ -27,12 +27,13 @@ final class OrderService
         }
 
         $requestHash = hash('sha256', $productId . '|' . $quantity);
+        $totalPrice = $catalog[$productId] * $quantity;
         $orderId = 'ord_' . bin2hex(random_bytes(10));
 
         try {
             $stmt = $this->db->prepare(
-                'INSERT INTO orders (id, idempotency_key, request_hash, product_id, quantity)
-                 VALUES (:id, :idempotency_key, :request_hash, :product_id, :quantity)'
+                'INSERT INTO orders (id, idempotency_key, request_hash, product_id, quantity, total_price)
+                 VALUES (:id, :idempotency_key, :request_hash, :product_id, :quantity, :total_price)'
             );
             $stmt->execute([
                 ':id' => $orderId,
@@ -40,6 +41,7 @@ final class OrderService
                 ':request_hash' => $requestHash,
                 ':product_id' => $productId,
                 ':quantity' => $quantity,
+                ':total_price' => $totalPrice,
             ]);
 
             return [
@@ -68,7 +70,7 @@ final class OrderService
     private function findByIdempotencyKey(string $key): ?array
     {
         $stmt = $this->db->prepare(
-            'SELECT id, idempotency_key, request_hash, product_id, quantity, created_at
+            'SELECT id, idempotency_key, request_hash, product_id, quantity, total_price, created_at
              FROM orders WHERE idempotency_key = :key'
         );
         $stmt->execute([':key' => $key]);
@@ -77,6 +79,7 @@ final class OrderService
             return null;
         }
         $row['quantity'] = (int) $row['quantity'];
+        $row['total_price'] = (int) $row['total_price'];
         return $row;
     }
 

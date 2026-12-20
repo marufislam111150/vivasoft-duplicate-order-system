@@ -13,6 +13,7 @@ $db->exec(
         request_hash TEXT NOT NULL,
         product_id TEXT NOT NULL,
         quantity INTEGER NOT NULL,
+        total_price INTEGER NOT NULL,
         created_at TEXT DEFAULT CURRENT_TIMESTAMP
     )'
 );
@@ -31,6 +32,7 @@ assert($second['duplicate'] === true);
 assert($third['duplicate'] === true);
 assert($first['order']['id'] === $second['order']['id']);
 assert($count === 1);
+assert($first['order']['total_price'] === 2490);
 
 $other = $service->createOrder('checkout-attempt-0987654321', 'shoe-001', 1);
 $countAfterNewCheckout = (int) $db->query('SELECT COUNT(*) FROM orders')->fetchColumn();
