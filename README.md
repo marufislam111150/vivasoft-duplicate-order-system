@@ -1,5 +1,17 @@
 # One Order Only — Duplicate Order Prevention
 
+## ▶ Live Demo
+
+**Try it here: https://marufislam111150.github.io/vivasoft-duplicate-order-system/**
+
+Click "Place Order" many times, refresh the page — only one order is created.
+Duplicate clicks are blocked and return the same order.
+
+| Order page | Order confirmed |
+|---|---|
+| Running Shoes — one pair, Tk 2,490, Place Order button | ✅ Order confirmed, duplicate clicks blocked, database rows created: 1 |
+
+
 A small React + PHP + MySQL order system built for the Vivasoft Full Stack
 Developer Intern task.
 
