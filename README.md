@@ -9,7 +9,7 @@ Duplicate clicks are blocked and return the same order.
 
 | Order page | Order confirmed |
 |---|---|
-| Running Shoes — one pair, Tk 2,490, Place Order button | ✅ Order confirmed, duplicate clicks blocked, database rows created: 1 |
+| Winter Jacket — one piece, Tk 1,850, Place Order button | ✅ Order confirmed, duplicate clicks blocked, database rows created: 1 |
 
 
 A small React + PHP + MySQL order system built for the Vivasoft Full Stack

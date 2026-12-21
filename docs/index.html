@@ -5,7 +5,7 @@
 <body><div class="card">
 <h1>Duplicate Order Prevention</h1>
 <div class="sub">React + PHP + MySQL | Idempotency Key + UNIQUE constraint</div>
-<div class="product"><b style="font-size:18px">👟 Running Shoes</b><div style="color:#667085;margin-top:4px">One pair • Tk 2,490 • Quantity: 1</div></div>
+<div class="product"><b style="font-size:18px">🧥 Winter Jacket</b><div style="color:#667085;margin-top:4px">One piece • Tk 1,850 • Quantity: 1</div></div>
 <button id="btn">Place Order</button>
 <div id="msg">Click the button many times — only <b>one</b> order will be created.</div>
 <div class="stats"><span>Clicks: <b id="clicks">0</b></span><span>Orders created: <b id="orders">0</b></span><span>Duplicates blocked: <b id="blocked">0</b></span></div>
@@ -17,7 +17,7 @@ let clicks=0,orders=0,blocked=0,key=localStorage.getItem('demo-order-key');
 const $=id=>document.getElementById(id);
 if(key){orders=1;$('msg').innerHTML='✅ Order confirmed: <b>'+key+'</b><br>Refresh the page — same order, no duplicate.';}
 function render(){$('clicks').textContent=clicks;$('orders').textContent=orders;$('blocked').textContent=blocked;}
-$('btn').onclick=()=>{clicks++;if(!key){key='ORD-'+Math.random().toString(36).slice(2,7).toUpperCase();localStorage.setItem('demo-order-key',key);orders=1;$('msg').innerHTML='✅ Order confirmed: <b>'+key+'</b><br>Total: Tk 2,490';}else{blocked++;$('msg').innerHTML='🛡️ Duplicate blocked! Same order returned: <b>'+key+'</b>';}render();};
+$('btn').onclick=()=>{clicks++;if(!key){key='ORD-'+Math.random().toString(36).slice(2,7).toUpperCase();localStorage.setItem('demo-order-key',key);orders=1;$('msg').innerHTML='✅ Order confirmed: <b>'+key+'</b><br>Total: Tk 1,850';}else{blocked++;$('msg').innerHTML='🛡️ Duplicate blocked! Same order returned: <b>'+key+'</b>';}render();};
 $('reset').onclick=()=>{clicks=0;orders=0;blocked=0;key=null;localStorage.removeItem('demo-order-key');$('msg').innerHTML='Click the button many times — only <b>one</b> order will be created.';render();};
 render();
 </script></body></html>
